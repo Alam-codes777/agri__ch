@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dealer Marketplace — Direct Farm Procurement | AgriDirect Pro</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <div class="market-ticker-bar">
+    <div id="liveTickerTrack" class="ticker-track">
+      <span>Loading live wholesale mandi rates...</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="AgriDirect Pro Logo" class="brand-logo-img" />
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      <nav id="navLinksList" class="nav-links">
+        <a href="index.html" class="nav-link" data-en="🏠 Home" data-hi="🏠 होम">🏠 Home</a>
+        <a href="mandi-rates.html" class="nav-link" data-en="📊 Live Mandi Rates" data-hi="📊 लाइव मंडी भाव">📊 Live Mandi Rates</a>
+        <a href="farmer-studio.html" class="nav-link" data-en="👨‍🌾 Farmer Studio" data-hi="👨‍🌾 किसान स्टूडियो">👨‍🌾 Farmer Studio</a>
+        <a href="marketplace.html" class="nav-link active">
+          <span data-en="🤝 Marketplace" data-hi="🤝 मंडी बाज़ार">🤝 Marketplace</span>
+          <span id="navOpenBadge" class="nav-pill-count">4</span>
+        </a>
+        <a href="deals-alerts.html" class="nav-link" data-en="🧾 Deals &amp; Alerts" data-hi="🧾 सौदे और अलर्ट">🧾 Deals &amp; Alerts</a>
+        <button id="langToggleBtn" class="lang-toggle-btn" type="button">🇮🇳 हिंदी</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h2>🤝 Dealer Procurement Marketplace</h2>
+      <p>Inspect verified farm harvests, compare asking rates with live mandi benchmarks, and submit direct offers.</p>
+    </div>
+  </div>
+
+  <main class="container section">
+    <!-- Filter & Sort Bar -->
+    <div class="card" style="padding:18px;">
+      <div class="form-grid" style="margin-bottom:0;">
+        <div class="form-group">
+          <label for="mktSearchInput">Search Crop, Farmer, or District</label>
+          <input type="text" id="mktSearchInput" placeholder="e.g., Potato, Nalanda, Maize, Ramesh..." />
+        </div>
+        <div class="form-group">
+          <label for="mktCropFilter">Crop Category</label>
+          <select id="mktCropFilter">
+            <option value="ALL">All Crops</option>
+            <option value="Potato">Potato (Aalu)</option>
+            <option value="Maize">Maize (Makka)</option>
+            <option value="Turmeric">Turmeric (Haldi)</option>
+            <option value="Onion">Onion (Pyaaz)</option>
+            <option value="Wheat">Wheat (Gehu)</option>
+            <option value="Rice">Rice (Dhan)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mktQualityFilter">Quality Grade</label>
+          <select id="mktQualityFilter">
+            <option value="ALL">All Quality Grades</option>
+            <option value="Grade A">Grade A (Premium)</option>
+            <option value="Grade B">Grade B (Standard)</option>
+            <option value="Grade C">Grade C (Economy)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mktSortSelect">Sort Listings</label>
+          <select id="mktSortSelect">
+            <option value="newest">Newest First</option>
+            <option value="price_low">Price: Low to High</option>
+            <option value="price_high">Price: High to Low</option>
+            <option value="qty_high">Quantity: Highest First</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="marketplaceGrid" class="crops-grid"></div>
+  </main>
+
+  <!-- Inspect & Place Direct Bid Modal -->
+  <div id="bidModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" id="closeBidModalBtn">&times;</button>
+      <div id="bidModalMedia" style="border-radius:12px; overflow:hidden; margin-bottom:14px; background:var(--slate-900);"></div>
+      <h3 id="bidModalTitle" style="font-size:1.35rem; color:var(--slate-900);"></h3>
+      <p id="bidModalMeta" style="font-size:0.9rem; color:var(--slate-600); margin-bottom:14px;"></p>
+
+      <form id="dealerBidForm" style="background:var(--slate-50); padding:18px; border-radius:12px; border:1px solid var(--slate-200);">
+        <h4 style="margin-bottom:10px; color:var(--emerald-900);">Submit Your Direct Buying Offer</h4>
+        <input type="hidden" id="bidCropId" />
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dealerName">Dealer / Firm Name *</label>
+            <input type="text" id="dealerName" placeholder="e.g., Patna Agro Traders" required />
+          </div>
+          <div class="form-group">
+            <label for="dealerPhone">Mobile Number *</label>
+            <input type="tel" id="dealerPhone" placeholder="e.g., 9123456789" required />
+          </div>
+          <div class="form-group">
+            <label for="dealerCity">Buyer City / Mandi</label>
+            <input type="text" id="dealerCity" placeholder="e.g., Patna" />
+          </div>
+          <div class="form-group">
+            <label for="offerPrice">Offer Rate (₹/Quintal) *</label>
+            <input type="number" id="offerPrice" min="1" placeholder="Enter your rate" required />
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:12px;">
+          <label for="offerMessage">Pickup &amp; Payment Terms</label>
+          <textarea id="offerMessage" rows="2" placeholder="e.g., Truck pickup tomorrow morning & instant RTGS payment."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Send Direct Offer to Farmer</button>
+      </form>
+
+      <div style="margin-top:18px;">
+        <h4 style="margin-bottom:8px;">Current Competing Offers on This Lot</h4>
+        <div id="bidModalOffersList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deal Slip Modal -->
+  <div id="dealSlipModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDealSlipModal()">&times;</button>
+      <div id="dealSlipBody"></div>
+      <div class="no-print" style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button onclick="window.print()" class="btn btn-primary">🖨️ Print Receipt</button>
+        <button onclick="closeDealSlipModal()" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 AgriDirect Pro — Dealer Procurement Marketplace.</span>
+        <button type="button" onclick="Store.reset()" class="btn btn-sm btn-outline">🔄 Reset Sample Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/marketplace.js"></script>
+</body>
+</html>

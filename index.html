@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriDirect Pro — Direct Farmer-to-Dealer Marketplace &amp; Live Mandi Prices</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <!-- Live Mandi Rate Ticker -->
+  <div class="market-ticker-bar">
+    <div id="liveTickerTrack" class="ticker-track">
+      <span>Loading live wholesale mandi rates...</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar with Custom Brand Logo -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand-link" aria-label="AgriDirect Pro Home">
+        <img src="assets/logo.svg" alt="AgriDirect Pro Logo" class="brand-logo-img" />
+      </a>
+
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+
+      <nav id="navLinksList" class="nav-links">
+        <a href="index.html" class="nav-link active" data-en="🏠 Home" data-hi="🏠 होम">🏠 Home</a>
+        <a href="mandi-rates.html" class="nav-link" data-en="📊 Live Mandi Rates" data-hi="📊 लाइव मंडी भाव">📊 Live Mandi Rates</a>
+        <a href="farmer-studio.html" class="nav-link" data-en="👨‍🌾 Farmer Studio" data-hi="👨‍🌾 किसान स्टूडियो">👨‍🌾 Farmer Studio</a>
+        <a href="marketplace.html" class="nav-link">
+          <span data-en="🤝 Marketplace" data-hi="🤝 मंडी बाज़ार">🤝 Marketplace</span>
+          <span id="navOpenBadge" class="nav-pill-count">4</span>
+        </a>
+        <a href="deals-alerts.html" class="nav-link" data-en="🧾 Deals &amp; Alerts" data-hi="🧾 सौदे और अलर्ट">🧾 Deals &amp; Alerts</a>
+        <button id="langToggleBtn" class="lang-toggle-btn" type="button">🇮🇳 हिंदी</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Interactive Profit Calculator Widget -->
+    <section class="hero-section">
+      <div class="hero-glow-orb"></div>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span data-en="LIVE MANDI INTELLIGENCE &amp; DIRECT B2B TRADING" data-hi="लाइव मंडी भाव और सीधा किसान-डीलर व्यापार">LIVE MANDI INTELLIGENCE &amp; DIRECT B2B TRADING</span>
+          </div>
+
+          <h1 class="hero-title" data-en="Sell Your Harvest Directly to Verified Dealers. Keep 100% Profit." data-hi="अपनी फसल सीधे वेरिफाइड डीलरों को बेचें। 100% मुनाफा खुद रखें।">
+            Sell Your Harvest Directly to <span>Verified Dealers.</span> Keep 100% Profit.
+          </h1>
+
+          <p class="hero-subtitle" data-en="Check daily wholesale mandi prices for Potato, Maize, Turmeric, Onion, and Wheat. Upload harvest photos &amp; videos and receive direct bids without middlemen." data-hi="आलू, मक्का, हल्दी, प्याज और गेहूं के ताज़ा थोक मंडी भाव देखें। फसल की फोटो और वीडियो अपलोड करें और बिना बिचौलियों के सीधे बोली पाएं।">
+            Check daily wholesale mandi prices for Potato, Maize, Turmeric, Onion, and Wheat. Upload harvest photos &amp; videos and receive direct bids without middlemen.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="farmer-studio.html" class="btn btn-amber" data-en="+ Upload Harvest &amp; Get Bids" data-hi="+ फसल अपलोड करें और बोली पाएं">+ Upload Harvest &amp; Get Bids</a>
+            <a href="marketplace.html" class="btn btn-white" data-en="Explore Dealer Marketplace →" data-hi="डीलर मार्केटप्लेस देखें →">Explore Dealer Marketplace →</a>
+          </div>
+
+          <div class="hero-trust-pills">
+            <span>✅ 0% Middleman Commission</span>
+            <span>✅ Direct Farm-Gate Pickup</span>
+            <span>✅ Instant Digital Deal Slip</span>
+          </div>
+        </div>
+
+        <!-- Interactive Instant Mandi Rate & Extra Gain Estimator -->
+        <div class="hero-widget">
+          <div class="hero-widget-header">
+            <div>
+              <h3 style="font-size:1.15rem; color:var(--slate-900);">⚡ Instant Harvest Value Estimator</h3>
+              <small style="color:var(--slate-500);">Compare Mandi Rate vs. Direct Sale Gain</small>
+            </div>
+            <span class="live-pill">● LIVE RATES</span>
+          </div>
+
+          <div class="form-group" style="margin-bottom:12px;">
+            <label for="heroCropSelect">Select Your Crop</label>
+            <select id="heroCropSelect"></select>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:8px;">
+            <div class="form-group">
+              <label for="heroQtyInput">Harvest Quantity (Quintals)</label>
+              <input type="number" id="heroQtyInput" min="1" value="60" />
+            </div>
+            <div class="form-group">
+              <label>Today's Mandi Modal Rate</label>
+              <input type="text" id="heroMandiRateDisplay" readonly style="background:var(--slate-100); font-weight:800; color:var(--emerald-800);" />
+            </div>
+          </div>
+
+          <div class="widget-result-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span style="font-size:0.86rem; color:var(--slate-700); font-weight:600;">Estimated Direct Sale Payout:</span>
+              <strong id="heroEstTotal" style="font-size:1.45rem; color:var(--emerald-900);">₹80,400</strong>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.84rem;">
+              <span style="color:var(--slate-600);">Middleman Commission Saved (~6%):</span>
+              <strong id="heroSavedComm" style="color:var(--amber-600);">+₹4,824 Extra</strong>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px;">
+            <a href="farmer-studio.html" class="btn btn-primary btn-sm" style="flex:1;">List This Lot Now →</a>
+            <a href="mandi-rates.html" class="btn btn-outline btn-sm" style="flex:1;">7-Day Price Chart</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact Metrics Band -->
+    <div class="container stats-band">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">🏛️</div>
+          <div>
+            <strong id="kpiMandiCount">6</strong>
+            <span>Tracked Wholesale Mandis</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌾</div>
+          <div>
+            <strong id="kpiOpenCrops">4</strong>
+            <span>Active Farm Harvest Lots</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🤝</div>
+          <div>
+            <strong id="kpiTotalOffers">3</strong>
+            <span>Live Dealer Bids Placed</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🧾</div>
+          <div>
+            <strong id="kpiSoldCrops">1</strong>
+            <span>Direct Deals Completed</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive How It Works Section (Farmer vs Dealer Switcher) -->
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <h3 data-en="How AgriDirect Pro Works" data-hi="AgriDirect Pro कैसे काम करता है">How AgriDirect Pro Works</h3>
+          <p>Switch roles below to see how farmers and wholesale dealers trade directly in 3 simple steps.</p>
+        </div>
+        <div class="role-tabs">
+          <button type="button" class="role-tab-btn active" data-role="farmer">👨‍🌾 For Farmers (Kisan)</button>
+          <button type="button" class="role-tab-btn" data-role="dealer">🤝 For Dealers (Buyers)</button>
+        </div>
+      </div>
+
+      <div id="roleStepsContainer" class="steps-grid"></div>
+    </section>
+
+    <!-- Live Mandi Snapshot + Interactive Sparkline -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h3>Today's Wholesale Mandi Snapshot (₹ / Quintal)</h3>
+            <p>Click any crop row to inspect its 7-day wholesale price trend before fixing your selling price.</p>
+          </div>
+          <a href="mandi-rates.html" class="btn btn-primary">Open Full Mandi Analytics →</a>
+        </div>
+
+        <div class="two-col-layout" style="display:grid; grid-template-columns: 1.6fr 1fr; gap:24px; align-items:start;">
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Crop &amp; Variety</th>
+                  <th>Mandi Market</th>
+                  <th>Modal Rate</th>
+                  <th>7D Trend</th>
+                </tr>
+              </thead>
+              <tbody id="homeMandiTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <div>
+                <h4 id="homeChartTitle" style="font-size:1.15rem;">Potato (Aalu)</h4>
+                <small id="homeChartMandi" style="color:var(--slate-500);">Patna Wholesale Mandi</small>
+              </div>
+              <span id="homeChartBadge" class="badge-up">+4.7%</span>
+            </div>
+            <div id="homeSvgChart" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:12px; margin:12px 0;"></div>
+            <p id="homeChartNote" style="font-size:0.86rem; color:var(--slate-600); margin-bottom:14px;"></p>
+            <div style="display:flex; gap:10px;">
+              <a href="farmer-studio.html" class="btn btn-primary btn-sm" style="flex:1;">Sell This Crop</a>
+              <a href="deals-alerts.html" class="btn btn-outline btn-sm" style="flex:1;">🔔 Set Rate Alert</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Harvest Listings -->
+    <section class="section container">
+      <div class="section-header">
+        <div>
+          <h3>Fresh Farm Harvests Open for Direct Bidding</h3>
+          <p>Verified farmer uploads with quality grading, quantity, and live mandi rate comparison.</p>
+        </div>
+        <a href="marketplace.html" class="btn btn-outline">Browse All Harvests →</a>
+      </div>
+
+      <div id="homeFeaturedGrid" class="crops-grid"></div>
+    </section>
+
+    <!-- Farmer & Dealer Testimonials -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h3>Trusted by Farmers &amp; Wholesale Traders Across Bihar</h3>
+            <p>Real impact from zero-middleman direct farm-gate procurement.</p>
+          </div>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <p style="font-size:0.95rem; color:var(--slate-700); margin-bottom:14px;">
+              "Pehle local agent ₹1,150/quintal bol kar le jaata tha. AgriDirect Pro par live Patna mandi rate dekh kar maine ₹1,375 mein seedha wholesaler ko 65 quintal aalu becha."
+            </p>
+            <strong style="color:var(--emerald-900);">Ramesh Kumar</strong>
+            <div style="font-size:0.82rem; color:var(--slate-500);">Potato Farmer &bull; Nalanda, Bihar</div>
+          </div>
+
+          <div class="testimonial-card">
+            <p style="font-size:0.95rem; color:var(--slate-700); margin-bottom:14px;">
+              "Crop ki video aur moisture detail pehle hi mil jaati hai, isliye hum seedha khet par truck bhej kar bulk maize kharid lete hain. Time aur commission dono bachta hai."
+            </p>
+            <strong style="color:var(--emerald-900);">Eastern Poultry &amp; Feed Mills</strong>
+            <div style="font-size:0.82rem; color:var(--slate-500);">Verified Bulk Buyer &bull; Purnia, Bihar</div>
+          </div>
+
+          <div class="testimonial-card">
+            <p style="font-size:0.95rem; color:var(--slate-700); margin-bottom:14px;">
+              "Price alert feature bahut kaam ka hai. Jaise hi Haldi ka rate ₹14,250 cross hua, turant alert mila aur maine apna lot list kar diya."
+            </p>
+            <strong style="color:var(--emerald-900);">Manoj Prasad</strong>
+            <div style="font-size:0.82rem; color:var(--slate-500);">Turmeric Grower &bull; Samastipur, Bihar</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section container">
+      <div class="cta-banner">
+        <div>
+          <h3 style="font-size:1.75rem; margin-bottom:6px;">Ready to Trade Without Middlemen?</h3>
+          <p style="color:#d1fae5; max-width:580px;">
+            List your harvest in 60 seconds or explore verified farm lots ready for immediate wholesale dispatch.
+          </p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="farmer-studio.html" class="btn btn-amber">👨‍🌾 Open Farmer Studio</a>
+          <a href="marketplace.html" class="btn btn-white">🤝 Open Dealer Marketplace</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rich Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <img src="assets/logo.svg" alt="AgriDirect Pro" style="height:46px; margin-bottom:12px;" />
+          <p style="color:var(--slate-400); max-width:340px; font-size:0.88rem;">
+            Empowering Indian farmers with transparent wholesale mandi rates and direct digital access to verified bulk buyers.
+          </p>
+        </div>
+        <div>
+          <h4>Platform Pages</h4>
+          <ul>
+            <li><a href="index.html">Homepage Overview</a></li>
+            <li><a href="mandi-rates.html">Live Mandi Rates</a></li>
+            <li><a href="farmer-studio.html">Farmer Studio</a></li>
+            <li><a href="marketplace.html">Dealer Marketplace</a></li>
+            <li><a href="deals-alerts.html">Deals &amp; Price Alerts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Major Tracked Crops</h4>
+          <ul>
+            <li><a href="mandi-rates.html">Potato (Aalu) — Jyoti</a></li>
+            <li><a href="mandi-rates.html">Maize (Makka) — Hybrid</a></li>
+            <li><a href="mandi-rates.html">Turmeric (Haldi) — Finger</a></li>
+            <li><a href="mandi-rates.html">Wheat (Gehu) &amp; Onion</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Demo Controls</h4>
+          <p style="font-size:0.83rem; color:var(--slate-400); margin-bottom:10px;">
+            Want to restore original sample listings &amp; bids?
+          </p>
+          <button type="button" onclick="Store.reset()" class="btn btn-sm btn-outline">🔄 Reset Sample Data</button>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 AgriDirect Pro — Transparent Agri-Commerce Platform.</span>
+        <span>Built for Farmers &amp; Wholesale Buyers across India.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

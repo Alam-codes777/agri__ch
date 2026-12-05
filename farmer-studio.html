@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmer Studio — Upload Harvest &amp; Manage Dealer Offers | AgriDirect Pro</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <div class="market-ticker-bar">
+    <div id="liveTickerTrack" class="ticker-track">
+      <span>Loading live wholesale mandi rates...</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="AgriDirect Pro Logo" class="brand-logo-img" />
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      <nav id="navLinksList" class="nav-links">
+        <a href="index.html" class="nav-link" data-en="🏠 Home" data-hi="🏠 होम">🏠 Home</a>
+        <a href="mandi-rates.html" class="nav-link" data-en="📊 Live Mandi Rates" data-hi="📊 लाइव मंडी भाव">📊 Live Mandi Rates</a>
+        <a href="farmer-studio.html" class="nav-link active" data-en="👨‍🌾 Farmer Studio" data-hi="👨‍🌾 किसान स्टूडियो">👨‍🌾 Farmer Studio</a>
+        <a href="marketplace.html" class="nav-link">
+          <span data-en="🤝 Marketplace" data-hi="🤝 मंडी बाज़ार">🤝 Marketplace</span>
+          <span id="navOpenBadge" class="nav-pill-count">4</span>
+        </a>
+        <a href="deals-alerts.html" class="nav-link" data-en="🧾 Deals &amp; Alerts" data-hi="🧾 सौदे और अलर्ट">🧾 Deals &amp; Alerts</a>
+        <button id="langToggleBtn" class="lang-toggle-btn" type="button">🇮🇳 हिंदी</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h2>👨‍🌾 Farmer Studio — List Your Harvest &amp; Accept Best Bids</h2>
+      <p>Upload crop quantity, quality grade, photos, and videos. Compare with live mandi rates and lock direct deals.</p>
+    </div>
+  </div>
+
+  <main class="container section">
+    <div class="two-col-layout" style="display:grid; grid-template-columns: 1.55fr 1fr; gap:24px; align-items:start;">
+      <!-- Publish Harvest Form -->
+      <div class="card">
+        <h3 style="margin-bottom:4px;">1. Upload New Harvest Details</h3>
+        <p style="font-size:0.9rem; color:var(--slate-500); margin-bottom:18px;">Fill out your harvest specifications to publish directly to wholesale buyers.</p>
+
+        <form id="farmerHarvestForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="farmerName">Farmer Full Name *</label>
+              <input type="text" id="farmerName" placeholder="e.g., Ramesh Kumar" required />
+            </div>
+            <div class="form-group">
+              <label for="farmerPhone">Mobile Number (Call / WhatsApp) *</label>
+              <input type="tel" id="farmerPhone" placeholder="e.g., 9876543210" required />
+            </div>
+            <div class="form-group">
+              <label for="location">Village / District *</label>
+              <input type="text" id="location" placeholder="e.g., Nalanda, Bihar" required />
+            </div>
+            <div class="form-group">
+              <label for="cropName">Select Crop *</label>
+              <select id="cropName" required>
+                <option value="Potato (Aalu)">Potato (Aalu)</option>
+                <option value="Maize (Makka)">Maize (Makka)</option>
+                <option value="Turmeric (Haldi)">Turmeric (Haldi)</option>
+                <option value="Onion (Pyaaz)">Onion (Pyaaz)</option>
+                <option value="Wheat (Gehu)">Wheat (Gehu)</option>
+                <option value="Rice (Dhan)">Rice (Dhan)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="variety">Crop Variety</label>
+              <input type="text" id="variety" placeholder="e.g., Jyoti White / Hybrid" />
+            </div>
+            <div class="form-group">
+              <label for="quality">Quality Grade *</label>
+              <select id="quality" required>
+                <option value="Grade A">Grade A — Export / Premium Sorted</option>
+                <option value="Grade B">Grade B — Standard Wholesale Quality</option>
+                <option value="Grade C">Grade C — Mixed / Processing Grade</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="quantity">Quantity (Quintals / 100 kg) *</label>
+              <input type="number" id="quantity" min="1" value="60" required />
+            </div>
+            <div class="form-group">
+              <label for="expectedPrice">Expected Selling Rate (₹/Quintal) *</label>
+              <input type="number" id="expectedPrice" min="1" value="1400" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Upload Crop Photo (JPG/PNG)</label>
+              <div class="dropzone" id="photoDropzone">
+                <strong>📷 Click to Select Crop Photo</strong>
+                <p id="photoFileName" style="font-size:0.84rem; color:var(--slate-500);">High-resolution crop lot photo</p>
+                <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Upload Harvest Video (MP4/WebM)</label>
+              <div class="dropzone" id="videoDropzone">
+                <strong>🎥 Click to Select Crop Video</strong>
+                <p id="videoFileName" style="font-size:0.84rem; color:var(--slate-500);">15–30 sec farm walkthrough</p>
+                <input type="file" id="videoInput" accept="video/*" style="display:none;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="description">Quality, Moisture &amp; Packaging Notes</label>
+            <textarea id="description" rows="3" placeholder="Mention sorting, moisture percentage, sack weight, and farm pickup access..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">🚀 Publish Harvest to Dealer Marketplace</button>
+        </form>
+      </div>
+
+      <!-- Live Payout Calculator & Media Preview -->
+      <div>
+        <div class="card" style="border-top: 4px solid var(--emerald-700);">
+          <h3 style="font-size:1.18rem; margin-bottom:4px;">🧮 Live Harvest Payout Calculator</h3>
+          <p style="font-size:0.85rem; color:var(--slate-500); margin-bottom:14px;">Real-time comparison against today's wholesale mandi benchmark.</p>
+
+          <div style="display:flex; justify-content:space-between; padding:7px 0; font-size:0.92rem;">
+            <span>Crop Selected:</span>
+            <strong id="calcCrop">Potato (Aalu)</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:7px 0; font-size:0.92rem;">
+            <span>Mandi Modal Benchmark:</span>
+            <strong id="calcMandi">₹1,340 / Qtl</strong>
+          </div>
+          <div style="display:flex; justify-content:space-between; padding:7px 0; font-size:0.92rem;">
+            <span>Your Asking Price:</span>
+            <strong id="calcAsking">₹1,400 / Qtl</strong>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--slate-200); margin:10px 0;" />
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-weight:700;">Total Expected Payout:</span>
+            <strong id="calcTotal" style="font-size:1.5rem; color:var(--emerald-800);">₹84,000</strong>
+          </div>
+          <div id="calcGainBadge" style="padding:10px 12px; border-radius:9px; background:var(--emerald-100); color:var(--emerald-900); font-size:0.85rem; font-weight:700;"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size:1.15rem; margin-bottom:4px;">👁️ Live Media Preview</h3>
+          <p style="font-size:0.84rem; color:var(--slate-500); margin-bottom:12px;">Preview how dealers will view your uploaded photo or video.</p>
+          <div id="liveMediaPreview" style="min-height:175px; background:var(--slate-100); border-radius:12px; display:flex; flex-direction:column; gap:10px; align-items:center; justify-content:center; padding:12px; text-align:center; color:var(--slate-500); font-size:0.86rem;">
+            Default crop illustration will be shown if no custom file is chosen.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Incoming Dealer Offers Management Board -->
+    <div style="margin-top:34px;">
+      <div class="section-header">
+        <div>
+          <h3>2. Incoming Dealer Offers on Active Harvests</h3>
+          <p>Compare buyer rates, call or WhatsApp dealers directly, and click <strong>Accept Offer</strong> to lock the deal.</p>
+        </div>
+      </div>
+      <div id="farmerOffersBoard"></div>
+    </div>
+  </main>
+
+  <!-- Official Deal Slip Modal -->
+  <div id="dealSlipModal" class="modal-backdrop">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDealSlipModal()">&times;</button>
+      <div id="dealSlipBody"></div>
+      <div class="no-print" style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+        <button onclick="window.print()" class="btn btn-primary">🖨️ Print / Save PDF Receipt</button>
+        <button onclick="closeDealSlipModal()" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 AgriDirect Pro — Farmer Studio.</span>
+        <button type="button" onclick="Store.reset()" class="btn btn-sm btn-outline">🔄 Reset Sample Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/farmer.js"></script>
+</body>
+</html>

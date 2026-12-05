@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Wholesale Mandi Rates &amp; 7-Day Charts | AgriDirect Pro</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="toastStack" class="toast-stack"></div>
+
+  <div class="market-ticker-bar">
+    <div id="liveTickerTrack" class="ticker-track">
+      <span>Loading live wholesale mandi rates...</span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand-link">
+        <img src="assets/logo.svg" alt="AgriDirect Pro Logo" class="brand-logo-img" />
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle Menu">&#9776;</button>
+      <nav id="navLinksList" class="nav-links">
+        <a href="index.html" class="nav-link" data-en="🏠 Home" data-hi="🏠 होम">🏠 Home</a>
+        <a href="mandi-rates.html" class="nav-link active" data-en="📊 Live Mandi Rates" data-hi="📊 लाइव मंडी भाव">📊 Live Mandi Rates</a>
+        <a href="farmer-studio.html" class="nav-link" data-en="👨‍🌾 Farmer Studio" data-hi="👨‍🌾 किसान स्टूडियो">👨‍🌾 Farmer Studio</a>
+        <a href="marketplace.html" class="nav-link">
+          <span data-en="🤝 Marketplace" data-hi="🤝 मंडी बाज़ार">🤝 Marketplace</span>
+          <span id="navOpenBadge" class="nav-pill-count">4</span>
+        </a>
+        <a href="deals-alerts.html" class="nav-link" data-en="🧾 Deals &amp; Alerts" data-hi="🧾 सौदे और अलर्ट">🧾 Deals &amp; Alerts</a>
+        <button id="langToggleBtn" class="lang-toggle-btn" type="button">🇮🇳 हिंदी</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-banner">
+    <div class="container">
+      <h2>📊 Live Wholesale Mandi Rates &amp; Price Intelligence</h2>
+      <p>Track real-time crop prices (₹ per Quintal / 100 kg), inspect 7-day trend charts, and update daily mandi rates.</p>
+    </div>
+  </div>
+
+  <main class="container section">
+    <div class="card" style="padding:18px;">
+      <div class="form-grid" style="margin-bottom:0;">
+        <div class="form-group">
+          <label for="mandiSearchInput">Search Crop, Variety, or Mandi</label>
+          <input type="text" id="mandiSearchInput" placeholder="e.g., Potato, Patna, Haldi, Purnia..." />
+        </div>
+        <div class="form-group">
+          <label for="mandiTrendFilter">Filter by Price Movement</label>
+          <select id="mandiTrendFilter">
+            <option value="ALL">All Price Trends</option>
+            <option value="up">▲ Rising Markets Only</option>
+            <option value="down">▼ Falling Markets Only</option>
+          </select>
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <button type="button" id="toggleDeskBtn" class="btn btn-amber">+ Publish / Update Mandi Rate</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Live Mandi Rate Updater -->
+      <div id="mandiDeskBox" style="display:none; margin-top:18px; padding-top:18px; border-top:1px dashed var(--slate-300);">
+        <h4 style="margin-bottom:10px; color:var(--emerald-900);">🏛️ Publish New Wholesale Mandi Rate</h4>
+        <form id="mandiUpdateForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Crop Name *</label>
+              <input type="text" id="deskCrop" placeholder="e.g., Potato (Aalu)" required />
+            </div>
+            <div class="form-group">
+              <label>Variety</label>
+              <input type="text" id="deskVariety" placeholder="e.g., Jyoti White" />
+            </div>
+            <div class="form-group">
+              <label>Mandi Name *</label>
+              <input type="text" id="deskMandi" placeholder="e.g., Patna Wholesale Mandi" required />
+            </div>
+            <div class="form-group">
+              <label>Min Price (₹/Qtl)</label>
+              <input type="number" id="deskMin" min="1" placeholder="1200" />
+            </div>
+            <div class="form-group">
+              <label>Max Price (₹/Qtl)</label>
+              <input type="number" id="deskMax" min="1" placeholder="1500" />
+            </div>
+            <div class="form-group">
+              <label>Modal Rate (₹/Qtl) *</label>
+              <input type="number" id="deskModal" min="1" placeholder="1380" required />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save &amp; Update Live Table</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="two-col-layout" style="display:grid; grid-template-columns: 1.65fr 1fr; gap:24px; align-items:start;">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Crop &amp; Variety</th>
+              <th>Mandi Market</th>
+              <th>Min – Max</th>
+              <th>Modal Rate</th>
+              <th>7D Change</th>
+            </tr>
+          </thead>
+          <tbody id="fullMandiTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card" style="position:sticky; top:86px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div>
+            <h3 id="detailChartTitle" style="font-size:1.25rem;">Potato (Aalu)</h3>
+            <small id="detailChartSub" style="color:var(--slate-500);">Patna Wholesale Mandi</small>
+          </div>
+          <span id="detailChartBadge" class="badge-up">+4.7%</span>
+        </div>
+
+        <div id="detailSvgChart" style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:12px; padding:14px; margin:14px 0;"></div>
+
+        <div id="detailInsightCard" style="background:var(--emerald-50); border:1px solid var(--emerald-500); border-radius:10px; padding:12px; font-size:0.88rem; color:var(--emerald-950); margin-bottom:14px;"></div>
+
+        <div style="display:flex; gap:10px;">
+          <a href="farmer-studio.html" class="btn btn-primary btn-sm" style="flex:1;">👨‍🌾 Sell This Crop</a>
+          <a href="deals-alerts.html" class="btn btn-outline btn-sm" style="flex:1;">🔔 Set Target Alert</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 AgriDirect Pro — Live Wholesale Mandi Intelligence.</span>
+        <button type="button" onclick="Store.reset()" class="btn btn-sm btn-outline">🔄 Reset Sample Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/mandi.js"></script>
+</body>
+</html>
